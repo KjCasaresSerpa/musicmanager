@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { LoginForm } from '../features/auth/components/LoginForm';
+import { AuthProvider } from '../context/AuthContext';
+---
+
+<Layout title="Login">
+  <AuthProvider client:load>
+    <LoginForm client:load />
+  </AuthProvider>
+</Layout>
