@@ -1,7 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.modules.songs.repository import SongRepository
 from app.modules.songs.model import Song
-from app.modules.songs.schemas import SongCreate, SongUpdate, SongFilters
+from app.modules.songs.schemas import SongCreate, SongUpdate, SongFilters, MOOD_GENRES
 from app.modules.artists.repository import ArtistRepository
 from app.modules.albums.repository import AlbumRepository
 from app.common.exceptions.http_exceptions import NotFoundException
@@ -59,4 +59,52 @@ class SongService:
 
     async def get_stats(self) -> dict:
         return await self.repo.get_stats()
-    
+
+    async def get_by_mood(self, mood: str) -> dict:
+        genres = MOOD_GENRES.get(mood.lower(), [])
+        if not genres:
+            return {"mood": mood, "songs": [], "artists": [], "albums": []}
+
+        artist_repo = ArtistRepository(self.repo.db)
+        album_repo = AlbumRepository(self.repo.db)
+
+        all_songs: list = []
+        all_artists: list = []
+        all_albums: list = []
+
+        for genre in genres:
+            songs, _ = await self.repo.find_all(genre=genre, limit=5, page=1)
+            artists, _ = await artist_repo.find_all(genre=genre, limit=3, page=1)
+            albums, _ = await album_repo.find_all(genre=genre, limit=3, page=1)
+            all_songs.extend(songs)
+            all_artists.extend(artists)
+            all_albums.extend(albums)
+
+        seen_songs: set = set()
+        seen_artists: set = set()
+        seen_albums: set = set()
+        unique_songs: list = []
+        unique_artists: list = []
+        unique_albums: list = []
+
+        for s in all_songs:
+            if s.id not in seen_songs:
+                seen_songs.add(s.id)
+                unique_songs.append(s)
+
+        for a in all_artists:
+            if a.id not in seen_artists:
+                seen_artists.add(a.id)
+                unique_artists.append(a)
+
+        for al in all_albums:
+            if al.id not in seen_albums:
+                seen_albums.add(al.id)
+                unique_albums.append(al)
+
+        return {
+            "mood": mood,
+            "songs": unique_songs[:10],
+            "artists": unique_artists[:6],
+            "albums": unique_albums[:6],
+        }

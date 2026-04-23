@@ -101,6 +101,18 @@ async def delete_song(
         "message": "Canción eliminada exitosamente"
     }
 
+@router.get("/mood/{mood}", status_code=status.HTTP_200_OK)
+async def get_by_mood(
+    mood: str,
+    _=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Retorna canciones, artistas y álbumes según el mood."""
+    result = await SongService(db).get_by_mood(mood)
+    return {
+        "message": "Recomendaciones obtenidas exitosamente",
+        "data": result
+    }
 
 @router.post("/{song_id}/play", status_code=status.HTTP_200_OK)
 async def play_song(

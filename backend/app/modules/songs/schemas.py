@@ -1,3 +1,4 @@
+import enum
 from pydantic import BaseModel
 from datetime import datetime
 
@@ -46,4 +47,20 @@ class SongFilters(BaseModel):
     is_explicit: bool | None = None
     page: int = 1
     limit: int = 20
-    
+
+
+class MoodType(str, enum.Enum):
+    RELAXED = "relaxed"
+    ENERGETIC = "energetic"
+    MELANCHOLIC = "melancholic"
+    HAPPY = "happy"
+    FOCUSED = "focused"
+
+
+MOOD_GENRES = {
+    "relaxed": ["Jazz", "Ambient", "Lo-fi", "Acoustic", "Classical"],
+    "energetic": ["Rock", "Electronic", "Trap", "Metal", "Hip-Hop"],
+    "melancholic": ["Indie", "Soul", "Blues", "Alternative", "Folk"],
+    "happy": ["Pop", "Funk", "Reggaeton", "Dance", "R&B"],
+    "focused": ["Classical", "Instrumental", "Bossa Nova", "Post-Rock", "Ambient"],
+}

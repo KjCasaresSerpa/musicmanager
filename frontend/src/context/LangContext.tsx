@@ -10,14 +10,13 @@ interface LangContextType {
 
 const translations = {
   es: {
-    // Nav
     'nav.dashboard': 'Dashboard',
+    'nav.discover': 'Descubrir',
     'nav.artists': 'Artistas',
     'nav.albums': 'Álbumes',
     'nav.songs': 'Canciones',
     'nav.users': 'Usuarios',
     'nav.logout': 'Salir',
-    // Dashboard
     'dashboard.welcome': 'Bienvenido',
     'dashboard.subtitle': 'Resumen de tu sistema musical',
     'dashboard.songs': 'Canciones',
@@ -32,7 +31,6 @@ const translations = {
     'dashboard.genresDist': 'Distribución de canciones',
     'dashboard.albumsByYear': 'Álbumes por año',
     'dashboard.historical': 'Lanzamientos históricos',
-    // Artists
     'artists.title': 'Artistas',
     'artists.new': 'Nuevo Artista',
     'artists.search': 'Buscar artistas...',
@@ -50,7 +48,6 @@ const translations = {
     'artists.save': 'Guardar Cambios',
     'artists.create': 'Crear Artista',
     'artists.imageUrl': 'URL de imagen',
-    // Albums
     'albums.title': 'Álbumes',
     'albums.new': 'Nuevo Álbum',
     'albums.search': 'Buscar álbumes...',
@@ -62,7 +59,6 @@ const translations = {
     'albums.coverUrl': 'URL de portada',
     'albums.save': 'Guardar Cambios',
     'albums.create': 'Crear Álbum',
-    // Songs
     'songs.title': 'Canciones',
     'songs.new': 'Nueva Canción',
     'songs.search': 'Buscar canciones...',
@@ -78,7 +74,6 @@ const translations = {
     'songs.noAlbum': 'Sin álbum',
     'songs.trackNumber': 'Número de pista',
     'songs.durationSeconds': 'Duración (segundos)',
-    // Common
     'common.edit': 'Editar',
     'common.delete': 'Eliminar',
     'common.cancel': 'Cancelar',
@@ -91,14 +86,13 @@ const translations = {
     'common.back': '← Dashboard',
   },
   en: {
-    // Nav
     'nav.dashboard': 'Dashboard',
+    'nav.discover': 'Discover',
     'nav.artists': 'Artists',
     'nav.albums': 'Albums',
     'nav.songs': 'Songs',
     'nav.users': 'Users',
     'nav.logout': 'Logout',
-    // Dashboard
     'dashboard.welcome': 'Welcome',
     'dashboard.subtitle': 'Your music system overview',
     'dashboard.songs': 'Songs',
@@ -113,7 +107,6 @@ const translations = {
     'dashboard.genresDist': 'Song distribution',
     'dashboard.albumsByYear': 'Albums by year',
     'dashboard.historical': 'Historical releases',
-    // Artists
     'artists.title': 'Artists',
     'artists.new': 'New Artist',
     'artists.search': 'Search artists...',
@@ -131,7 +124,6 @@ const translations = {
     'artists.save': 'Save Changes',
     'artists.create': 'Create Artist',
     'artists.imageUrl': 'Image URL',
-    // Albums
     'albums.title': 'Albums',
     'albums.new': 'New Album',
     'albums.search': 'Search albums...',
@@ -143,7 +135,6 @@ const translations = {
     'albums.coverUrl': 'Cover URL',
     'albums.save': 'Save Changes',
     'albums.create': 'Create Album',
-    // Songs
     'songs.title': 'Songs',
     'songs.new': 'New Song',
     'songs.search': 'Search songs...',
@@ -159,7 +150,6 @@ const translations = {
     'songs.noAlbum': 'No album',
     'songs.trackNumber': 'Track number',
     'songs.durationSeconds': 'Duration (seconds)',
-    // Common
     'common.edit': 'Edit',
     'common.delete': 'Delete',
     'common.cancel': 'Cancel',
